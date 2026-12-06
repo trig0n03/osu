@@ -38,7 +38,7 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
                     double bonusFactor = Math.Min(full_distance_cutoff, Math.Abs(catchCurrent.DistanceMoved)) / full_distance_cutoff;
                     double antiflowFactor = Math.Min(full_distance_cutoff, Math.Abs(catchLast.DistanceMoved)) / full_distance_cutoff;
 
-                    distanceAddition += direction_change_bonus / Math.Sqrt(catchLast.StrainTime + time_shift) * bonusFactor * antiflowFactor * Math.Max(1 - DiffUtils.Pow(weightedStrainTime / 1000, 3), 0);
+                    distanceAddition += direction_change_bonus / Math.Sqrt(catchLast.StrainTime + time_shift) * bonusFactor * antiflowFactor;
                 }
 
                 const double base_distance_bonus = 12.5;
