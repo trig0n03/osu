@@ -21,7 +21,7 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
             // but also the speed of the player's catcher, which has an impact on difficulty
             double clockRate = current.ClockRate;
 
-            const double time_shift = 16 / clockRate; // We add 16 milliseconds to each StrainTime to decrease the difference between the fastest timings.
+            double time_shift = 16 / clockRate; // We add 16 milliseconds to each StrainTime to decrease the difference between the fastest timings.
 
             double weightedStrainTime = catchCurrent.StrainTime + time_shift;
 
