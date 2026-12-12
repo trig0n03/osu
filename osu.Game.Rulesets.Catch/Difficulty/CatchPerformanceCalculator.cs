@@ -69,12 +69,12 @@ namespace osu.Game.Rulesets.Catch.Difficulty
             if (approachRate < 5) // Pace of time->AR function is slower below AR5
                 approachRateFactor += 0.025 * (2 + 1.25 * (5 - approachRate)); // 20.875% for AR0
             
-            if (!score.Mods.Any(m => m is ModFlashlight))
+            if (!mods.Any(m => m is ModFlashlight))
                 value *= approachRateFactor;
 
             // HD bonus: hidden gives almost nothing on max approach rate, and more the lower it is.
             double hiddenFactor = 1.01;
-            if (score.Mods.Any(m => m is ModHidden))
+            if (mods.Any(m => m is ModHidden))
             {
                 if (approachRate < 11 && approachRate >= 8)
                     hiddenFactor += 0.25 * Math.Pow(((11 - approachRate) / 3), 1.6); // 26% for AR8
@@ -83,12 +83,12 @@ namespace osu.Game.Rulesets.Catch.Difficulty
                 if (approachRate < 5) // Pace of time->AR function is slower below AR5
                     hiddenFactor += 0.25 * (1 + 1.65 * (3 + 1.25 * (5 - approachRate)) / 3); // around 153% for AR0
                 
-                if (!score.Mods.Any(m => m is ModFlashlight))
+                if (!mods.Any(m => m is ModFlashlight))
                     value *= hiddenFactor;
             }
 
             // Flashlight bonuses.
-            if (score.Mods.Any(m => m is ModFlashlight))
+            if (mods.Any(m => m is ModFlashlight))
             {
                 value *= 1.07; // Base Flashlight bonus: it is always harder to play with Flashlight than without it.
 
@@ -101,7 +101,7 @@ namespace osu.Game.Rulesets.Catch.Difficulty
                 // Make sure that FL doesn't give less pp than NM
                 flashlightApproachRateFactor = Math.Max(approachRateFactor, flashlightApproachRateFactor);
 
-                if (score.Mods.Any(m => m is ModHidden))
+                if (mods.Any(m => m is ModHidden))
                 {
                     // HDFL bonus: when AR is low, the main difficulty is HD, so we take hiddenFactor.
                     // When AR is high, the main difficulty is FL, so we take flashlightApproachRateFactor.
@@ -118,7 +118,7 @@ namespace osu.Game.Rulesets.Catch.Difficulty
 
             value *= DiffUtils.Pow(accuracy(), 5.5);
 
-            if (score.Mods.Any(m => m is ModNoFail))
+            if (mods.Any(m => m is ModNoFail))
                 value *= Math.Max(0.9, 1 - 0.02 * numMiss);
 
             value *= performance_multiplier;
