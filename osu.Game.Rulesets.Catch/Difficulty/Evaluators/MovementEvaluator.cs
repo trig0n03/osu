@@ -25,7 +25,7 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
             double time_shift = 16 / clockRate; // We add 16 milliseconds to each StrainTime to decrease the relative differences between the fastest timings.
             double shiftedStrainTime = catchCurrent.StrainTime + time_shift;
 
-            const double distance_multiplier = 0.006;
+            const double distance_multiplier = 0.005;
             const double distance_power = 1.1;
 
             double distanceMoved = catchCurrent.DistanceMoved;
@@ -48,7 +48,7 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
                 // Moreover, due to the general limitations of our structure, we can measure the time between direction changes only if there aren't objects between them.
                 var lastFlow = catchLast.Flow;
 
-                const double double_direction_change_bonus = 200;
+                const double double_direction_change_bonus = 100;
                 if (lastFlow.IsFirst(catchLast))
                     distanceAddition += double_direction_change_bonus / shiftedLastStrainTime;
             }
@@ -73,7 +73,7 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
                                   && Precision.AlmostEquals(catchLast.StrainTime, catchLastLast.StrainTime))
                 distanceAddition = 0;
 
-            const double final_multiplier = 1;
+            const double final_multiplier = 1.15;
             return final_multiplier * distanceAddition / shiftedStrainTime;
         }
 
