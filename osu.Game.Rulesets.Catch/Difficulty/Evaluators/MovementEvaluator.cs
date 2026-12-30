@@ -68,10 +68,11 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
             // To achieve that, we need to store the exact distances between consecutive objects.
             if (catchLast != null && catchLastLast != null
                                   && Math.Abs(catchCurrent.Distance) <= catcherWidth
-                                  && Precision.AlmostEquals(catchCurrent.Distance, -catchLast.Distance)
-                                  && Precision.AlmostEquals(catchLast.Distance, -catchLastLast.Distance)
-                                  && Precision.AlmostEquals(catchCurrent.StrainTime, catchLast.StrainTime)
-                                  && Precision.AlmostEquals(catchLast.StrainTime, catchLastLast.StrainTime))
+                                  && (Math.Abs(catchLast.Distance) <= 0.6 * catcherWidth
+                                  || (Math.Abs(catchCurrent.Distance + catchLast.Distance) < 2
+                                  && Math.Abs(catchLast.Distance + catchLastLast.Distance) < 2
+                                  && Math.Abs(catchCurrent.StrainTime - catchLast.StrainTime) < 2
+                                  && Math.Abs(catchLast.StrainTime - catchLastLast.StrainTime) < 2)))
                 distanceAddition = 0;
 
             const double final_multiplier = 1.2;
