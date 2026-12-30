@@ -17,14 +17,16 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
             var catchLast = (CatchDifficultyHitObject?)current.Previous();
             var catchLastLast = (CatchDifficultyHitObject?)current.Previous(1);
 
+            var currentFlow = catchCurrent.Flow;
+
             double catcherWidth = CatchDifficultyHitObject.NORMALIZED_HALF_CATCHER_WIDTH * 2;
 
             double clockRate = current.ClockRate; // clockRate affects both times of objects and the catcher's velocity.
             double time_shift = 16 / clockRate; // We add 16 milliseconds to each StrainTime to decrease the relative differences between the fastest timings.
             double shiftedStrainTime = catchCurrent.StrainTime + time_shift;
 
-            const double distance_multiplier = 0.002;
-            const double distance_power = 1.3;
+            const double distance_multiplier = 0.003;
+            const double distance_power = 1.15;
 
             double distanceMoved = catchCurrent.DistanceMoved;
             double distanceAddition = DiffUtils.Pow(Math.Abs(distanceMoved), distance_power) * distance_multiplier;
@@ -36,15 +38,23 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
             distanceAddition += base_distance_bonus * catcherFactor / Math.Sqrt(shiftedStrainTime);
 
             // Direction change bonus.
-            if (catchLast != null && catchCurrent.MovementDirection != catchLast.MovementDirection)
+            if (catchLast != null && currentFlow.IsFirst(catchCurrent))
             {
-                const double direction_change_bonus = 21;
+                const double direction_change_bonus = 15;
                 const double full_distance_cutoff = 70;
 
                 double currentDistanceFactor = Math.Min(Math.Abs(distanceMoved), full_distance_cutoff) / full_distance_cutoff;
                 double lastDistanceFactor = Math.Min(Math.Abs(catchLast.DistanceMoved), full_distance_cutoff) / full_distance_cutoff;
 
                 distanceAddition += direction_change_bonus / Math.Sqrt(catchLast.StrainTime + time_shift) * currentDistanceFactor * lastDistanceFactor;
+
+                // Double direction change bonus: catching consecutive direction changes is harder than just one of them.
+                // Moreover, due to the general limitations of our structure, we can measure the time between direction changes only if there aren't objects between them.
+                var lastFlow = catchLast.Flow;
+
+                const double double_direction_change_bonus = 200;
+                if (lastFlow.IsFirst(catchLast))
+                    distanceAddition += double_direction_change_bonus / (catchLast.StrainTime + time_shift);
             }
 
 
