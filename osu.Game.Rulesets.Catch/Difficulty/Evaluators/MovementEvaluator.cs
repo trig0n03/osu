@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using System;
+using System.Data;
 using osu.Framework.Utils;
 using osu.Game.Rulesets.Catch.Difficulty.Preprocessing;
 using osu.Game.Rulesets.Difficulty.Preprocessing;
@@ -166,8 +167,12 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
             if (current.LastObject.DistanceToHyperDash > 30f || current.LastObject.HyperDash)
                 return 1;
 
+            const double edge_dash_bonus = 2.5;
+            const double edge_dash_circle_size_factor = 0.035;
+            const double edge_dash_circle_size_power = 0.8;
+
             // Precision value (time window to hit the note) is lower for higher CS assuming the distance to the hyperdash is fixed.
-            double edgeDashMultiplier = 2.9 + 0.1 * DiffUtils.Pow(circleSize, 0.8);
+            double edgeDashMultiplier = edge_dash_bonus * (1 + edge_dash_circle_size_factor * DiffUtils.Pow(circleSize, edge_dash_circle_size_power));
 
             if (last != null && last.LastObject.HyperDash)
                 edgeDashMultiplier *= 1.3; // Edge dashes are harder when they appear right after a hyperdash.
