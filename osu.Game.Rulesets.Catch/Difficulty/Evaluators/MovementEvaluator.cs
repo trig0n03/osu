@@ -40,7 +40,9 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
                 double currentDistanceFactor = Math.Min(Math.Abs(distanceMoved), full_distance_cutoff) / full_distance_cutoff;
                 double lastDistanceFactor = Math.Min(Math.Abs(catchLast.DistanceMoved), full_distance_cutoff) / full_distance_cutoff;
 
-                distanceAddition += direction_change_bonus / Math.Sqrt(catchLast.StrainTime + time_shift) * currentDistanceFactor * lastDistanceFactor;
+                double shiftedLastStrainTime = catchLast.StrainTime + time_shift;
+
+                distanceAddition += direction_change_bonus / Math.Sqrt(shiftedLastStrainTime) * currentDistanceFactor * lastDistanceFactor;
 
                 // Double direction change bonus: catching consecutive direction changes is harder than just one of them.
                 // Moreover, due to the general limitations of our structure, we can measure the time between direction changes only if there aren't objects between them.
@@ -48,7 +50,7 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
 
                 const double double_direction_change_bonus = 200;
                 if (lastFlow.IsFirst(catchLast))
-                    distanceAddition += double_direction_change_bonus / (catchLast.StrainTime + time_shift);
+                    distanceAddition += double_direction_change_bonus / shiftedLastStrainTime;
             }
 
 
