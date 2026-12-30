@@ -74,7 +74,7 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
                                   && Precision.AlmostEquals(catchLast.StrainTime, catchLastLast.StrainTime))
                 distanceAddition = 0;
 
-            const double final_multiplier = 1.15;
+            const double final_multiplier = 1.2;
             return final_multiplier * distanceAddition / shiftedStrainTime;
         }
 
