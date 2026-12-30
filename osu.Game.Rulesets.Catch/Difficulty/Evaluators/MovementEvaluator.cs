@@ -25,22 +25,16 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
             double time_shift = 16 / clockRate; // We add 16 milliseconds to each StrainTime to decrease the relative differences between the fastest timings.
             double shiftedStrainTime = catchCurrent.StrainTime + time_shift;
 
-            const double distance_multiplier = 0.003;
-            const double distance_power = 1.15;
+            const double distance_multiplier = 0.006;
+            const double distance_power = 1.1;
 
             double distanceMoved = catchCurrent.DistanceMoved;
             double distanceAddition = DiffUtils.Pow(Math.Abs(distanceMoved), distance_power) * distance_multiplier;
 
-            // Base bonus for every object.
-            const double base_distance_bonus = 4.2;
-
-            double catcherFactor = Math.Min(Math.Abs(distanceMoved), catcherWidth) / catcherWidth;
-            distanceAddition += base_distance_bonus * catcherFactor / Math.Sqrt(shiftedStrainTime);
-
             // Direction change bonus.
             if (catchLast != null && currentFlow.IsFirst(catchCurrent))
             {
-                const double direction_change_bonus = 15;
+                const double direction_change_bonus = 21;
                 const double full_distance_cutoff = 70;
 
                 double currentDistanceFactor = Math.Min(Math.Abs(distanceMoved), full_distance_cutoff) / full_distance_cutoff;
@@ -77,7 +71,8 @@ namespace osu.Game.Rulesets.Catch.Difficulty.Evaluators
                                   && Precision.AlmostEquals(catchLast.StrainTime, catchLastLast.StrainTime))
                 distanceAddition = 0;
 
-            return distanceAddition / shiftedStrainTime;
+            const double final_multiplier = 1;
+            return final_multiplier * distanceAddition / shiftedStrainTime;
         }
 
         /// <summary>
